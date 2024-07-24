@@ -1,6 +1,8 @@
 use std::time::Duration;
 
 use axum::{routing::get, Router};
+use opentelemetry::trace::Tracer;
+use opentelemetry_otlp::WithExportConfig;
 use tokio::{net::TcpListener, time::{sleep, Instant}};
 use tracing::{debug, info, instrument, level_filters::LevelFilter, warn};
 use tracing_subscriber::{fmt::{self, format::FmtSpan}, layer::SubscriberExt, util::SubscriberInitExt, Layer as _};
@@ -45,4 +47,13 @@ async fn long_task() ->&'static str {
     let elapsed = start.elapsed().as_millis() as u64;
     warn!(app.task_duration = elapsed, "task takes too long");
     "Hello, world"
+}
+
+fn init_tracer()  -> anyhow::Result<Tracer> {
+    let tracer = opentelemetry_otlp::new_pipeline()
+        .tracing()
+        .with_exporter(opentelemetry_otlp::new_exporter()
+            .tonic()
+            .with_endpoint("http://localhost:4317")
+    )   
 }
