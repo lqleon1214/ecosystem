@@ -11,7 +11,6 @@ chrono = "0.4.38"
 opentelemetry = "0.22.0"
 opentelemetry-otlp = { version = "0.15.0", features = ["tonic"] }
 opentelemetry_sdk = { version = "0.22.1", features = ["rt-tokio"] }
-serde = { version = "1.0.204", features = ["derive"] }
 tracing-opentelemetry = "0.23.0"
 
 
@@ -26,3 +25,5 @@ tracing-appender = "0.2.3"
 tracing-subscriber = { version = "0.3.18", features = ["env-filter"] }
 derive_more = "0.99.18"
 strum = { version = "0.26.3", features = ["derive"] }
+serde = { version = "1.0.204", features = ["derive"] }
+chrono = { version = "0.4.38", features = ["serde"] }
