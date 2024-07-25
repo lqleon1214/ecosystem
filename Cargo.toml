@@ -25,3 +25,4 @@ tracing = "0.1.40"
 tracing-appender = "0.2.3"
 tracing-subscriber = { version = "0.3.18", features = ["env-filter"] }
 derive_more = "0.99.18"
+strum = { version = "0.26.3", features = ["derive"] }
