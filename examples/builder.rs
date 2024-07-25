@@ -1,10 +1,10 @@
 use anyhow::Result;
-use chrono::{DateTime, Utc};
+use chrono::{DateTime, Datelike, Utc};
 use derive_builder::Builder;
 
 #[allow(unused)]
 #[derive(Debug, Builder)]
-#[builder(pattern = "owned")]
+#[builder(build_fn(name = "_priv_build"))]
 struct User {
     #[builder(setter(into))]
     name: String,
@@ -12,7 +12,7 @@ struct User {
     email: Option<String>,
     #[builder(setter(custom))]
     dob: DateTime<Utc>,
-    #[builder(default = "42")]
+    #[builder(setter(skip))]
     age: u32,
     #[builder(default = "vec![]", setter(each(name = "skill", into)))]
     skills: Vec<String>,
@@ -25,6 +25,13 @@ impl User {
 }
 
 impl UserBuilder {
+
+    pub fn build(&self) -> Result<User> {
+        let mut user = self._priv_build()?;
+        user.age = (Utc::now().year() - user.dob.year()) as _;
+        Ok(user)
+    }
+
     pub fn dob(&mut self, value: &str) -> &mut Self {
         self.dob = DateTime::parse_from_rfc3339(value).map(|dt| dt.with_timezone(&Utc)).ok();
         self
